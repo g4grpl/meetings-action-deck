@@ -50,7 +50,7 @@ export function SavedDecksDrawer({
               </div>
               <p className="text-sm font-medium text-slate-800">No decks saved yet</p>
               <p className="text-xs text-slate-500 mt-1">
-                Paste a Zoom Pro summary or tap any sample session to generate your first deck.
+                Paste a meeting transcript or tap any sample session to generate your first deck.
               </p>
             </div>
           ) : (

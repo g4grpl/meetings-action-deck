@@ -12,7 +12,7 @@ export const SAMPLE_SESSIONS: SampleSession[] = [
   {
     id: "soic-technofunda",
     label: "Equity Research Review",
-    subtitle: "SOIC / TechnoFunda Zoom Pro",
+    subtitle: "SOIC / TechnoFunda Session",
     mode: "investing",
     text: `Meeting Summary: Weekend TechnoFunda Sector & Earnings Review
 Date: Dec 26, 2026
@@ -55,7 +55,7 @@ Next Steps
   {
     id: "outskill-ai-workshop",
     label: "Outskill AI Workshop",
-    subtitle: "AI Orchestrator Zoom Pro",
+    subtitle: "AI Orchestrator Session",
     mode: "ai_workshop",
     text: `Meeting Summary: Outskill AI Orchestrator — Build & Ship Live Session
 Date: Dec 26, 2026
@@ -77,9 +77,9 @@ Tools, Frameworks & Prompts Covered
 - Vercel + Supabase Stack | Try Now | Fast free-tier deployment with server-side API routes that keep API keys off the browser.
 
 Decisions Made
-- Confirmed: Build Meetings Action Deck as a public no-login web app with 3 realistic sample Zoom Pro sessions for instant judging.
+- Confirmed: Build Meetings Action Deck as a public no-login web app with 3 realistic sample meeting transcripts for instant judging.
 - Confirmed: Keep AI extraction server-side via Gemini API with a deterministic fallback parser so demos never break.
-- Under Review: Adding direct Zoom Pro webhook auto-import after the hackathon.
+- Under Review: Adding direct webhook auto-import for Zoom, Wispr Flow, and Google Meet after the hackathon.
 
 Action Items
 - Manoj: Finalize Meetings Action Deck Plan Doc with 3 reference screenshots and paste the master build prompt by Sunday afternoon. [High] [Plan]
@@ -98,7 +98,7 @@ Next Steps
   {
     id: "team-ops-sync",
     label: "Team Strategy Sync",
-    subtitle: "General Zoom Pro Meeting",
+    subtitle: "General Team Meeting",
     mode: "general",
     text: `Meeting Summary: Weekly Operations & Customer Experience Sync
 Date: Dec 27, 2026

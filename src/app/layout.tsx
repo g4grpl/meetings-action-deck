@@ -9,9 +9,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Meetings Action Deck — Zoom Pro Summaries to Action-Ready Slide Decks",
+  title: "Meetings Action Deck — Transcripts & Notes to Action-Ready Slide Decks",
   description:
-    "Turn raw Zoom Pro AI summaries and learning transcripts into crisp 7-slide Action Decks with tracked tasks, spotlights, and 1-click PDF or WhatsApp recap export.",
+    "Turn raw meeting transcripts and AI summaries (Zoom, Wispr Flow, Google Meet, Teams, Fathom) into crisp 7-slide Action Decks with tracked tasks, spotlights, and 1-click PDF or WhatsApp recap export.",
 };
 
 export default function RootLayout({

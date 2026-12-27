@@ -1,12 +1,12 @@
 # Meetings Action Deck
 
-Turn raw **Zoom Pro AI summaries & transcripts** into crisp, action-ready **7-slide presentation decks** in seconds — tailored for **Investing & Markets** (e.g., SOIC / TechnoFunda), **AI & Workshops** (e.g., Outskill), and **General Meetings**.
+Turn raw **meeting transcripts & AI summaries** (Zoom, Wispr Flow, Google Meet, Teams, Fathom, Otter) into crisp, action-ready **7-slide presentation decks** in seconds — tailored for **Investing & Markets** (e.g., SOIC / TechnoFunda), **AI & Workshops** (e.g., Outskill), and **General Meetings**.
 
 Built for the **AI Orchestrator 48-Hour Hackathon**.
 
 ## Features
 - **No login wall** — opens immediately in incognito & mobile browsers.
-- **3 one-click Zoom Pro sample sessions** for instant testing (*Equity Research Review*, *Outskill AI Workshop*, *Team Strategy Sync*).
+- **3 one-click sample meeting transcripts** for instant testing (*Equity Research Review*, *Outskill AI Workshop*, *Team Strategy Sync*).
 - **Adaptive 7-slide deck** — Cover & TL;DR, Key Themes, Smart Spotlight (Stocks/Frameworks | AI Tools/Prompts | Topics), Decisions Made, Interactive Action Items Board, Risks & Open Questions, and Execution Checklist.
 - **Interactive Action Tracker** — filter tasks by Owner/Priority and mark items Done right inside Slide 5 with persistent progress.
 - **1-Click Export** — Print/Save as landscape PDF (1 slide per page) or copy a WhatsApp/email-ready recap.

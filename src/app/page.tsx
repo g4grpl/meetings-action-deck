@@ -62,7 +62,7 @@ export default function HomePage() {
                 Meetings Action Deck
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5 hidden sm:block">
-                Zoom Pro → Executive Slide Decks
+                Transcripts → Executive Slide Decks
               </div>
             </div>
           </div>
@@ -103,13 +103,13 @@ export default function HomePage() {
             Built for Investing Reviews, AI Workshops & Team Calls
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0b192c] leading-[1.1]">
-            Turn long Zoom summaries into{" "}
+            Turn meeting transcripts into{" "}
             <span className="text-emerald-gradient">action-ready slide decks</span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Stop letting stock setups, AI frameworks, and action items sit buried in emails.
-            Paste your Zoom Pro summary and get 7 executive slides — ready to review,
-            track, and share in seconds.
+            Stop letting stock setups, AI frameworks, and action items sit buried in notes.
+            Paste any transcript or summary — from Zoom, Wispr Flow, Meet, or Teams — and get
+            7 executive slides ready to review, track, and share in seconds.
           </p>
         </div>
 

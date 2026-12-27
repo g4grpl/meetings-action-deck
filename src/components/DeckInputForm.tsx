@@ -72,7 +72,7 @@ export function DeckInputForm() {
     e.preventDefault();
     const trimmed = rawText.trim();
     if (trimmed.length < 20) {
-      setError("Paste a Zoom Pro summary or pick one of the sample sessions below.");
+      setError("Paste a meeting transcript or summary, or pick one of the sample sessions below.");
       return;
     }
 
@@ -112,7 +112,7 @@ export function DeckInputForm() {
       <div>
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Try a sample Zoom Pro session
+            Try a sample meeting transcript
           </span>
           <span className="text-xs text-slate-400">1-click instant demo</span>
         </div>
@@ -153,7 +153,7 @@ export function DeckInputForm() {
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/70">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#0b192c]">
             <FileText className="w-3.5 h-3.5 text-emerald-700" />
-            Paste Zoom Pro AI summary or transcript
+            Paste meeting transcript or AI summary
           </div>
           <div className="flex items-center gap-2">
             <input
@@ -194,7 +194,7 @@ export function DeckInputForm() {
             if (activeSample) setActiveSample(null);
             if (error) setError(null);
           }}
-          placeholder="Paste your Zoom Pro AI Companion email summary, concall transcript, or workshop notes here...&#10;&#10;Tip: Meetings Action Deck separates themes, stocks/tools spotlight, confirmed decisions, risks, and owner-assigned action items into 7 crisp slides."
+          placeholder="Paste any meeting transcript or AI summary (Zoom, Wispr Flow, Google Meet, Teams, Fathom, Otter)...&#10;&#10;Tip: Meetings Action Deck separates themes, stocks/tools spotlight, confirmed decisions, risks, and owner-assigned action items into 7 crisp slides."
           rows={9}
           className="w-full px-4 sm:px-5 py-4 text-sm leading-relaxed text-slate-800 placeholder:text-slate-400 focus:outline-none resize-y bg-white"
         />

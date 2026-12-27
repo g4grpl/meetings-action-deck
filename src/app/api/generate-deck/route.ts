@@ -7,7 +7,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 import type { ActionItem, DeckRecord, SpotlightItem } from "@/lib/types";
 
 const RequestSchema = z.object({
-  rawText: z.string().min(20, "Please paste at least a short Zoom summary (20+ characters)."),
+  rawText: z.string().min(20, "Please paste at least a short meeting transcript or summary (20+ characters)."),
   mode: z.enum(["auto", "investing", "ai_workshop", "general"]).default("auto"),
 });
 

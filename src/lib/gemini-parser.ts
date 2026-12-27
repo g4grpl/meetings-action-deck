@@ -19,7 +19,7 @@ export async function generateDeckWithGemini(
       ? `Auto-detect the best mode: "investing" (stock market, SOIC/TechnoFunda, earnings, trading setups), "ai_workshop" (Outskill, AI tools, prompts, workflows, vibe coding), or "general" (team sync, client call, ops).`
       : `Use mode "${requestedMode}".`;
 
-  const prompt = `You are Meetings Action Deck, an expert presentation strategist that turns raw Zoom Pro AI summaries or transcripts into crisp, executive-ready 7-slide Action Decks.
+  const prompt = `You are Meetings Action Deck, an expert presentation strategist that turns raw meeting transcripts or AI summaries (from Zoom, Wispr Flow, Google Meet, Teams, Fathom, Otter, etc.) into crisp, executive-ready 7-slide Action Decks.
 
 ${modeInstruction}
 
@@ -48,7 +48,7 @@ Rules:
   "checklist": [{ "label": "string", "timing": "string" }]
 }
 
-RAW ZOOM SUMMARY / TRANSCRIPT:
+RAW MEETING TRANSCRIPT / SUMMARY:
 """
 ${rawText.slice(0, 18000)}
 """`;
