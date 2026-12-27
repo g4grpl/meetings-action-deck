@@ -126,15 +126,15 @@ export function DeckInputForm() {
                 onClick={() => handleLoadSample(sample.id)}
                 className={`text-left rounded-xl border px-3.5 py-3 transition flex flex-col gap-0.5 ${
                   selected
-                    ? "border-indigo-500 bg-indigo-50/70 shadow-sm"
-                    : "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/80"
+                    ? "border-emerald-600 bg-emerald-50/70 shadow-sm ring-1 ring-emerald-500/20"
+                    : "border-slate-200 bg-white hover:border-[#0b3b5a]/40 hover:bg-slate-50/80"
                 }`}
               >
-                <span className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#0b192c] flex items-center gap-1.5">
                   {sample.mode === "investing" ? (
                     <TrendingUp className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   ) : sample.mode === "ai_workshop" ? (
-                    <Cpu className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                    <Cpu className="w-3.5 h-3.5 text-teal-700 shrink-0" />
                   ) : (
                     <Users className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                   )}
@@ -148,10 +148,11 @@ export function DeckInputForm() {
       </div>
 
       {/* Main Paste Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 slide-shadow overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/60">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+      <div className="bg-white rounded-2xl border border-slate-200/90 slide-shadow overflow-hidden">
+        <div className="h-[3px] w-full slide-top-accent" />
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-slate-100 bg-slate-50/70">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0b192c]">
+            <FileText className="w-3.5 h-3.5 text-emerald-700" />
             Paste Zoom Pro AI summary or transcript
           </div>
           <div className="flex items-center gap-2">
@@ -165,7 +166,7 @@ export function DeckInputForm() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-700 transition"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-emerald-500 hover:text-emerald-800 transition"
             >
               <Upload className="w-3.5 h-3.5" />
               Upload .txt / .vtt
@@ -198,7 +199,7 @@ export function DeckInputForm() {
           className="w-full px-4 sm:px-5 py-4 text-sm leading-relaxed text-slate-800 placeholder:text-slate-400 focus:outline-none resize-y bg-white"
         />
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-t border-slate-100 bg-slate-50/50">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-t border-slate-100 bg-slate-50/60">
           {/* Mode selector pills */}
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-1.5">
             {MODE_OPTIONS.map((opt) => {
@@ -210,8 +211,8 @@ export function DeckInputForm() {
                   onClick={() => setMode(opt.id)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
                     active
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300"
+                      ? "bg-[#0b192c] text-white shadow-sm"
+                      : "bg-white text-slate-600 border border-slate-200 hover:border-emerald-400"
                   }`}
                 >
                   {opt.icon}
@@ -224,7 +225,7 @@ export function DeckInputForm() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0b192c] to-[#0f766e] hover:from-[#132d4c] hover:to-[#0d9488] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
           >
             {loading ? (
               <>
@@ -233,7 +234,7 @@ export function DeckInputForm() {
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 text-emerald-300" />
                 Generate Action Deck
                 <ArrowRight className="w-4 h-4" />
               </>

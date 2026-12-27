@@ -183,10 +183,10 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
               onClick={handleToggleEdit}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                 editMode
-                  ? "bg-indigo-600 text-white border-indigo-600"
+                  ? "bg-emerald-700 text-white border-emerald-700"
                   : fullscreen
                     ? "border-slate-700 text-slate-200 hover:bg-slate-800"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-emerald-400"
               }`}
             >
               <Pencil className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                 fullscreen
                   ? "border-slate-700 text-slate-200 hover:bg-slate-800"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-emerald-400"
               }`}
             >
               {copied ? (
@@ -214,9 +214,9 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b192c] hover:bg-[#132d4c] text-white transition"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5 text-emerald-300" />
               <span className="hidden sm:inline">Export PDF</span>
             </button>
             <button
@@ -225,7 +225,7 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
               className={`p-1.5 rounded-lg border transition ${
                 fullscreen
                   ? "border-slate-700 text-slate-200 hover:bg-slate-800"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-emerald-400"
               }`}
             >
               {fullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -235,7 +235,7 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
       </header>
 
       {/* Interactive Single-Slide Stage (hidden on print) */}
-      <main className="no-print max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="no-print max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
         <SlideRenderer
           slideIndex={activeSlide}
           slides={deck.slides_json}
@@ -255,7 +255,7 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
           <button
             onClick={goPrev}
             disabled={activeSlide === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:border-indigo-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:border-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition"
           >
             <ChevronLeft className="w-4 h-4" />
             Previous
@@ -272,7 +272,7 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
           <button
             onClick={goNext}
             disabled={activeSlide === 6}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#0b192c] to-[#0f766e] hover:from-[#132d4c] hover:to-[#0d9488] text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
           >
             Next
             <ChevronRight className="w-4 h-4" />
@@ -289,13 +289,15 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
                 onClick={() => setActiveSlide(idx)}
                 className={`shrink-0 px-3 py-2 rounded-xl border text-left transition min-w-[112px] ${
                   active
-                    ? "border-indigo-500 bg-indigo-50 text-indigo-800 shadow-2xs"
+                    ? "border-emerald-600 bg-[#0b192c] text-white shadow-sm"
                     : fullscreen
                       ? "border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-500"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-emerald-400"
                 }`}
               >
-                <div className="text-[10px] font-bold uppercase opacity-60">0{idx + 1}</div>
+                <div className={`text-[10px] font-bold uppercase ${active ? "text-emerald-300" : "opacity-60"}`}>
+                  0{idx + 1}
+                </div>
                 <div className="text-xs font-semibold truncate">{label}</div>
               </button>
             );
