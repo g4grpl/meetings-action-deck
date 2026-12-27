@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meetings Action Deck
 
-## Getting Started
+Turn raw **Zoom Pro AI summaries & transcripts** into crisp, action-ready **7-slide presentation decks** in seconds — tailored for **Investing & Markets** (e.g., SOIC / TechnoFunda), **AI & Workshops** (e.g., Outskill), and **General Meetings**.
 
-First, run the development server:
+Built for the **AI Orchestrator 48-Hour Hackathon**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+- **No login wall** — opens immediately in incognito & mobile browsers.
+- **3 one-click Zoom Pro sample sessions** for instant testing (*Equity Research Review*, *Outskill AI Workshop*, *Team Strategy Sync*).
+- **Adaptive 7-slide deck** — Cover & TL;DR, Key Themes, Smart Spotlight (Stocks/Frameworks | AI Tools/Prompts | Topics), Decisions Made, Interactive Action Items Board, Risks & Open Questions, and Execution Checklist.
+- **Interactive Action Tracker** — filter tasks by Owner/Priority and mark items Done right inside Slide 5 with persistent progress.
+- **1-Click Export** — Print/Save as landscape PDF (1 slide per page) or copy a WhatsApp/email-ready recap.
+- **Server-side AI + zero-fail fallback** — Uses Gemini API (`GEMINI_API_KEY`) with strict Zod JSON validation, falling back seamlessly to a built-in deterministic parser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
+- **Next.js (App Router, TypeScript, Tailwind CSS)**
+- **Supabase Postgres** (`decks`, `spotlight_items`, `action_items`)
+- **Gemini API** (`gemini-2.5-flash` default)
+- **Vercel**
 
 ## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Run [`supabase/schema.sql`](supabase/schema.sql) in your Supabase **SQL Editor**.
+2. Import this GitHub repository into **Vercel**.
+3. Add Environment Variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `GEMINI_API_KEY` *(optional for live Gemini extraction)*
+4. Click **Deploy**.
