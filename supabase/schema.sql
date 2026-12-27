@@ -52,3 +52,9 @@ create index if not exists idx_decks_created_at on public.decks(created_at desc)
 alter table public.decks enable row level security;
 alter table public.spotlight_items enable row level security;
 alter table public.action_items enable row level security;
+
+-- Explicit grants for service_role (needed when "Grant API access to new tables automatically" is unchecked)
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.decks to service_role;
+grant select, insert, update, delete on table public.spotlight_items to service_role;
+grant select, insert, update, delete on table public.action_items to service_role;
