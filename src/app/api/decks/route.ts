@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
+import { connection } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { DeckSummary } from "@/lib/types";
 
 export async function GET() {
+  // Always read fresh data from Supabase at request time (never prerender statically).
+  await connection();
+
   const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.json({ decks: [], supabaseConfigured: false });
