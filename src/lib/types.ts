@@ -41,22 +41,34 @@ export const ChecklistItemSchema = z.object({
   timing: z.string(),
 });
 
+export const AnalysisMetaSchema = z.object({
+  input_chars: z.number().int().nonnegative(),
+  analyzed_chars: z.number().int().nonnegative(),
+  truncated: z.boolean(),
+  chunked: z.boolean().default(false),
+  model_used: z.string().optional(),
+  ai_error: z.string().optional(),
+});
+
+export type AnalysisMeta = z.infer<typeof AnalysisMetaSchema>;
+
 export const DeckPayloadSchema = z.object({
-  title: z.string(),
+  title: z.string().min(1),
   mode: z.enum(["investing", "ai_workshop", "general"]),
   meeting_date: z.string(),
   attendees: z.string(),
   bias_or_tone: z.string(),
   tldr: z.string(),
   key_metrics: z.array(z.object({ label: z.string(), value: z.string() })).max(4),
-  highlights: z.array(HighlightClusterSchema).min(1).max(5),
+  highlights: z.array(HighlightClusterSchema).max(5),
   spotlight_title: z.string(),
-  spotlight_items: z.array(SpotlightItemInputSchema).min(1).max(8),
+  spotlight_items: z.array(SpotlightItemInputSchema).max(8),
   decisions: DecisionGroupSchema,
-  action_items: z.array(ActionItemInputSchema).min(1).max(12),
-  risks_and_questions: z.array(RiskItemSchema).min(1).max(8),
+  action_items: z.array(ActionItemInputSchema).max(12),
+  risks_and_questions: z.array(RiskItemSchema).max(8),
   checklist_title: z.string(),
-  checklist: z.array(ChecklistItemSchema).min(1).max(7),
+  checklist: z.array(ChecklistItemSchema).max(7),
+  analysis_meta: AnalysisMetaSchema.optional(),
 });
 
 export type DeckPayload = z.infer<typeof DeckPayloadSchema>;

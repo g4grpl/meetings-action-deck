@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "rm -rf /tmp/ad-tests && tsc tests/parser.test.ts --outDir /tmp/ad-tests --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck && NODE_PATH=./node_modules node --test /tmp/ad-tests/tests/parser.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

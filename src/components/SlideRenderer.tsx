@@ -180,10 +180,10 @@ export function SlideRenderer({
                 key={m.label}
                 className="rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-sm px-4 py-3"
               >
-                <div className="text-xl sm:text-2xl font-bold text-white">
+                <div className="text-lg sm:text-xl font-bold text-white leading-tight break-words">
                   {m.value}
                 </div>
-                <div className="text-[11px] uppercase tracking-wide text-emerald-200/80 mt-0.5">
+                <div className="text-[11px] uppercase tracking-wide text-emerald-200/80 mt-1">
                   {m.label}
                 </div>
               </div>
@@ -222,34 +222,40 @@ export function SlideRenderer({
               Key Themes & Takeaways
             </h2>
 
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {slides.highlights.map((cluster, idx) => (
-                <div
-                  key={`${cluster.theme}-${idx}`}
-                  className="rounded-2xl border border-slate-200/90 bg-slate-50/75 p-4 sm:p-5"
-                >
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <span className="w-7 h-7 rounded-lg bg-[#0b192c] text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="text-sm sm:text-base font-semibold text-[#0b192c]">
-                      {cluster.theme}
-                    </h3>
+            {slides.highlights.length === 0 ? (
+              <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+                No distinct discussion themes were detected in this input.
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {slides.highlights.map((cluster, idx) => (
+                  <div
+                    key={`${cluster.theme}-${idx}`}
+                    className="rounded-2xl border border-slate-200/90 bg-slate-50/75 p-4 sm:p-5"
+                  >
+                    <div className="flex items-center gap-2.5 mb-3">
+                      <span className="w-7 h-7 rounded-lg bg-[#0b192c] text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-semibold text-[#0b192c]">
+                        {cluster.theme}
+                      </h3>
+                    </div>
+                    <ul className="space-y-2">
+                      {cluster.bullets.map((b, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="text-xs sm:text-sm text-slate-600 leading-relaxed flex items-start gap-2"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 text-emerald-600 mt-1 shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-2">
-                    {cluster.bullets.map((b, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="text-xs sm:text-sm text-slate-600 leading-relaxed flex items-start gap-2"
-                      >
-                        <ArrowRight className="w-3.5 h-3.5 text-emerald-600 mt-1 shrink-0" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
           <SlideFooter />
         </div>
@@ -271,43 +277,49 @@ export function SlideRenderer({
               {slides.spotlight_title}
             </h2>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {spotlightItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-4 hover:border-emerald-400 transition flex flex-col justify-between shadow-2xs"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                          {item.category}
+            {spotlightItems.length === 0 ? (
+              <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+                No specific stocks, tools, or spotlight topics were explicitly mentioned in this input.
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {spotlightItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl border border-slate-200/90 bg-white p-4 hover:border-emerald-400 transition flex flex-col justify-between shadow-2xs"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                            {item.category}
+                          </span>
+                          <h3 className="text-base font-bold text-[#0b192c] leading-snug">
+                            {item.name_or_ticker}
+                          </h3>
+                        </div>
+                        <span
+                          className={`shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${getStanceClass(
+                            item.stance
+                          )}`}
+                        >
+                          {item.stance}
                         </span>
-                        <h3 className="text-base font-bold text-[#0b192c] leading-snug">
-                          {item.name_or_ticker}
-                        </h3>
                       </div>
-                      <span
-                        className={`shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${getStanceClass(
-                          item.stance
-                        )}`}
-                      >
-                        {item.stance}
-                      </span>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {item.note_or_catalyst}
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {item.note_or_catalyst}
-                    </p>
+                    {item.level_or_tip && (
+                      <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1.5">
+                        <Target className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{item.level_or_tip}</span>
+                      </div>
+                    )}
                   </div>
-                  {item.level_or_tip && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1.5">
-                      <Target className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>{item.level_or_tip}</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
           <SlideFooter />
         </div>
@@ -510,7 +522,14 @@ export function SlideRenderer({
               })}
               {!isPrint && filteredTasks.length === 0 && (
                 <div className="text-center py-8 text-sm text-slate-500 border border-dashed border-slate-200 rounded-xl">
-                  No tasks match that filter.
+                  {actionItems.length === 0
+                    ? "No action items were assigned in this meeting."
+                    : "No tasks match that filter."}
+                </div>
+              )}
+              {isPrint && actionItems.length === 0 && (
+                <div className="text-center py-8 text-sm text-slate-500 border border-dashed border-slate-200 rounded-xl">
+                  No action items were assigned in this meeting.
                 </div>
               )}
             </div>
@@ -535,40 +554,46 @@ export function SlideRenderer({
               Risks, Blockers & Open Questions
             </h2>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {slides.risks_and_questions.map((r, i) => {
-                const isQ = r.type === "open_question";
-                const isBlocker = r.type === "blocker";
-                return (
-                  <div
-                    key={i}
-                    className={`rounded-2xl border p-4 sm:p-5 flex items-start gap-3 ${
-                      isQ
-                        ? "border-sky-200 bg-sky-50/45"
-                        : isBlocker
-                          ? "border-amber-200 bg-amber-50/50"
-                          : "border-rose-200 bg-rose-50/45"
-                    }`}
-                  >
-                    <div className="mt-0.5 shrink-0">
-                      {isQ ? (
-                        <HelpCircle className="w-5 h-5 text-[#0b3b5a]" />
-                      ) : isBlocker ? (
-                        <ShieldAlert className="w-5 h-5 text-amber-600" />
-                      ) : (
-                        <AlertTriangle className="w-5 h-5 text-rose-600" />
-                      )}
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                        {isQ ? "Open Question" : isBlocker ? "Blocker" : "Risk / Red Flag"}
+            {slides.risks_and_questions.length === 0 ? (
+              <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+                No risks, blockers, or open questions were raised in this input.
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {slides.risks_and_questions.map((r, i) => {
+                  const isQ = r.type === "open_question";
+                  const isBlocker = r.type === "blocker";
+                  return (
+                    <div
+                      key={i}
+                      className={`rounded-2xl border p-4 sm:p-5 flex items-start gap-3 ${
+                        isQ
+                          ? "border-sky-200 bg-sky-50/45"
+                          : isBlocker
+                            ? "border-amber-200 bg-amber-50/50"
+                            : "border-rose-200 bg-rose-50/45"
+                      }`}
+                    >
+                      <div className="mt-0.5 shrink-0">
+                        {isQ ? (
+                          <HelpCircle className="w-5 h-5 text-[#0b3b5a]" />
+                        ) : isBlocker ? (
+                          <ShieldAlert className="w-5 h-5 text-amber-600" />
+                        ) : (
+                          <AlertTriangle className="w-5 h-5 text-rose-600" />
+                        )}
                       </div>
-                      <p className="text-sm text-slate-800 leading-relaxed">{r.item}</p>
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                          {isQ ? "Open Question" : isBlocker ? "Blocker" : "Risk / Red Flag"}
+                        </div>
+                        <p className="text-sm text-slate-800 leading-relaxed">{r.item}</p>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <SlideFooter />
         </div>
@@ -589,25 +614,31 @@ export function SlideRenderer({
             {slides.checklist_title}
           </h2>
 
-          <div className="mt-6 space-y-3">
-            {slides.checklist.map((step, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-slate-200/90 bg-slate-50/70 px-4 sm:px-5 py-4 flex items-center gap-4"
-              >
-                <span className="w-8 h-8 rounded-xl bg-[#0b192c] text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">
-                  0{idx + 1}
-                </span>
-                <p className="flex-1 text-sm sm:text-base font-medium text-[#0b192c] leading-snug">
-                  {step.label}
-                </p>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shrink-0">
-                  <Flag className="w-3 h-3 text-emerald-600" />
-                  {step.timing}
-                </span>
-              </div>
-            ))}
-          </div>
+          {slides.checklist.length === 0 ? (
+            <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+              No explicit next steps or checklist items were captured.
+            </div>
+          ) : (
+            <div className="mt-6 space-y-3">
+              {slides.checklist.map((step, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-slate-200/90 bg-slate-50/70 px-4 sm:px-5 py-4 flex items-center gap-4"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#0b192c] text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <p className="flex-1 text-sm sm:text-base font-medium text-[#0b192c] leading-snug">
+                    {step.label}
+                  </p>
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shrink-0">
+                    <Flag className="w-3 h-3 text-emerald-600" />
+                    {step.timing}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <SlideFooter />
       </div>

@@ -6,8 +6,12 @@ import { generateDeckWithGemini } from "@/lib/gemini-parser";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { ActionItem, DeckRecord, SpotlightItem } from "@/lib/types";
 
+export const maxDuration = 60;
+
 const RequestSchema = z.object({
-  rawText: z.string().min(20, "Please paste at least a short meeting transcript or summary (20+ characters)."),
+  rawText: z
+    .string()
+    .min(20, "Please paste at least a short meeting transcript or summary (20+ characters)."),
   mode: z.enum(["auto", "investing", "ai_workshop", "general"]).default("auto"),
 });
 
@@ -24,10 +28,10 @@ export async function POST(req: Request) {
 
     const { rawText, mode } = parsed.data;
 
-    // Try live Gemini AI extraction first; fall back cleanly so demos never break.
-    const geminiPayload = await generateDeckWithGemini(rawText, mode);
-    const ai_source: "gemini" | "fallback" = geminiPayload ? "gemini" : "fallback";
-    const slides = geminiPayload ?? buildFallbackDeck(rawText, mode);
+    // Try hardened Gemini AI extraction first; fall back cleanly to our grounded clause parser.
+    const geminiResult = await generateDeckWithGemini(rawText, mode);
+    const ai_source: "gemini" | "fallback" = geminiResult.payload ? "gemini" : "fallback";
+    const slides = geminiResult.payload ?? buildFallbackDeck(rawText, mode, geminiResult.meta);
 
     const supabase = getSupabaseAdmin();
     if (supabase) {
@@ -97,6 +101,16 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ deck: record }, { status: 201 });
       }
+
+      if (deckError) {
+        console.error(
+          JSON.stringify({
+            event: "supabase_deck_insert_failed",
+            code: deckError.code,
+            message: deckError.message,
+          })
+        );
+      }
     }
 
     // Offline / no-Supabase mode: return full record for localStorage persistence
@@ -129,7 +143,13 @@ export async function POST(req: Request) {
     };
 
     return NextResponse.json({ deck: record }, { status: 200 });
-  } catch {
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        event: "generate_deck_unhandled_error",
+        error: err instanceof Error ? err.message : String(err),
+      })
+    );
     return NextResponse.json(
       { error: "Unable to generate deck right now. Please try again." },
       { status: 500 }

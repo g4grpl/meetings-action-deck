@@ -236,6 +236,26 @@ export function DeckViewer({ initialDeck }: DeckViewerProps) {
 
       {/* Interactive Single-Slide Stage (hidden on print) */}
       <main className="no-print max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+        {(deck.ai_source === "fallback" || deck.slides_json.analysis_meta?.truncated) && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <span>
+              {deck.ai_source === "fallback" ? (
+                <>
+                  <strong>Smart Fallback Parser used:</strong> Live Gemini AI was temporarily unavailable, so clauses were extracted deterministically without inventing tasks.
+                  {deck.slides_json.analysis_meta?.ai_error
+                    ? ` (${deck.slides_json.analysis_meta.ai_error.slice(0, 120)})`
+                    : ""}
+                </>
+              ) : (
+                <>
+                  <strong>Partial transcript analyzed:</strong>{" "}
+                  {deck.slides_json.analysis_meta?.analyzed_chars?.toLocaleString()} of{" "}
+                  {deck.slides_json.analysis_meta?.input_chars?.toLocaleString()} characters were processed.
+                </>
+              )}
+            </span>
+          </div>
+        )}
         <SlideRenderer
           slideIndex={activeSlide}
           slides={deck.slides_json}
